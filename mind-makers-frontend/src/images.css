@@ -7,9 +7,10 @@
 .p2.pl{width:250px;height:190px;padding:0;overflow:hidden;border:4px solid var(--card)}
 .p2 .badge{position:absolute;left:12px;bottom:12px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px}
 
-/* program banner */
+/* program banner (photo now keeps its ratio, so it does not get cut) */
 .banner{position:relative;margin-bottom:44px}
-.banner .pic{height:210px;border-radius:20px}
+.banner .pic{height:auto;aspect-ratio:16/9;border-radius:20px}
+.banner .pic img{object-position:center 25%}
 .banner .ic{position:absolute;left:24px;bottom:-28px;margin:0;border:4px solid var(--card)}
 .pane:hover .banner img{transform:scale(1.06)}
 
@@ -37,7 +38,7 @@
 .lbx{position:absolute;top:18px;right:18px}
 
 @media(max-width:900px){
-.gal{grid-template-columns:1fr 1fr}.gi{height:170px}.banner .pic{height:160px}
+.gal{grid-template-columns:1fr 1fr}.gi{height:170px}.banner .pic{height:auto;aspect-ratio:16/9}
 .p2.pl{width:200px;height:150px}
 .lb{gap:6px}.lbn{width:38px;height:38px}
 }

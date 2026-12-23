@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { PALETTES, applyPalette, customPalette } from './palettes'
-
+import heroPhoto from './assets/leadership.jpg'
+import leadership from './assets/leadership.jpg'
+import seminar from './assets/seminar.jpg'
+import handshake from './assets/handshake.jpg'
+import audience from './assets/audience.jpg'
+import workshop from './assets/workshop.jpg'
 const PAGES = [['home', 'Home'], ['programs', 'Programs'], ['impact', 'Our Impact'], ['contact', 'Contact']]
 
 const PROGRAMS = [
@@ -21,18 +26,17 @@ const TESTI = [
 /* ---------- IMAGES: change file names here if yours are different ---------- */
 // Files live in public/images. Missing files show an "Add image" placeholder.
 const IMG = {
-  hero: '/images/leadership.jpg',
+  hero: leadership,
   program: {
-    lead: '/images/leadership.jpg', sales: '/images/seminar.jpg', nego: '/images/handshake.jpg',
-    soft: '/images/audience.jpg', team: '/images/workshop.jpg', hire: '/images/handshake.jpg',
+    lead: leadership, sales: seminar, nego: handshake,
+    soft: audience, team: workshop, hire: handshake,
   },
   gallery: [
-    ['/images/workshop.jpg', 'Workshop'], ['/images/audience.jpg', 'Training session'], ['/images/seminar.jpg', 'Seminar'],
-    ['/images/leadership.jpg', 'Leadership session'], ['/images/handshake.jpg', 'Partnership'],
+    [workshop, 'Workshop'], [audience, 'Training session'], [seminar, 'Seminar'],
+    [leadership, 'Leadership session'], [handshake, 'Partnership'],
   ],
   clients: Array.from({ length: 8 }, (_, i) => `/images/client-${i + 1}.png`),
 }
-
 /* ---------- small building blocks ---------- */
 function Pic({ src, alt = '', className = '', fit = 'cover', label = 'Add image' }) {
   const [bad, setBad] = useState(false)

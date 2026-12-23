@@ -1,0 +1,138 @@
+/* Floating 3D gallery */
+.g3 {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  padding: 8px 0 28px;
+  perspective: 1100px;
+  --amp: 10px;
+}
+
+.g3-fl {
+  animation: g3float 4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.g3-fl:first-child {
+  grid-column: span 2;
+}
+
+@keyframes g3float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(calc(var(--amp) * -1)); }
+}
+
+.g3-in {
+  animation: g3in 0.7s ease both;
+  animation-delay: calc(var(--i, 0) * 0.12s);
+}
+
+@keyframes g3in {
+  from { opacity: 0; transform: translateY(30px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+.g3-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 230px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--soft);
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.3s;
+  box-shadow: 0 14px 30px rgba(20, 33, 61, 0.18);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.g3-fl:first-child .g3-card {
+  height: 270px;
+}
+
+.g3-card .pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.g3-card:hover {
+  box-shadow: 0 30px 55px rgba(20, 33, 61, 0.32);
+}
+
+.g3-card:hover .pic img {
+  transform: scale(1.08);
+}
+
+.g3-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 55%);
+}
+
+.g3-card:hover .g3-glare {
+  opacity: 1;
+}
+
+.g3-cap {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #14213d;
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateZ(24px);
+}
+
+/* Tablets and phones */
+@media (max-width: 700px) {
+  .g3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    --amp: 5px;
+  }
+  .g3-card {
+    height: 150px;
+    border-radius: 18px;
+  }
+  .g3-fl:first-child .g3-card {
+    height: 190px;
+  }
+  .g3-cap {
+    left: 10px;
+    bottom: 10px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Touch screens: no hover, so use a press effect instead */
+@media (hover: none) {
+  .g3-card:active {
+    transform: scale(0.97);
+  }
+  .g3-glare {
+    display: none;
+  }
+}
+
+/* Respect "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  .g3-fl,
+  .g3-in {
+    animation: none;
+  }
+}

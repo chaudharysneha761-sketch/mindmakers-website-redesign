@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { PALETTES, applyPalette, customPalette } from './palettes'
+import { PALETTES, applyPalette } from './palettes'
 import './caseNews.css'
+import './galleryFloat.css'
 import leadership from './assets/leadership.jpg'
 import seminar from './assets/seminar.jpg'
 import handshake from './assets/handshake.jpg'
@@ -153,6 +154,23 @@ function Tilt({ children, className = '', max = 9, ...p }) {
   return <div ref={ref} className={'tilt ' + className} onMouseMove={move} onMouseLeave={() => (ref.current.style.transform = '')} {...p}>{children}</div>
 }
 
+/* floating 3D gallery card: tilts toward the mouse, with a moving shine */
+function GCard({ src, cap, onOpen }) {
+  const ref = useRef()
+  const move = (e) => {
+    const el = ref.current, r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
+    el.style.transform = `perspective(900px) rotateY(${(x - 0.5) * 24}deg) rotateX(${(0.5 - y) * 24}deg) translateZ(18px)`
+    el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%')
+  }
+  return (
+    <button ref={ref} className="g3-card" aria-label={'Open photo: ' + cap} onClick={onOpen} onMouseMove={move} onMouseLeave={() => (ref.current.style.transform = '')}>
+      <Pic src={src} alt={cap} />
+      <span className="g3-glare" />
+      <span className="g3-cap">{cap}</span>
+    </button>
+  )
+}
+
 function Tabs({ items, active, onChange, children }) {
   return (
     <div className="seg" role="tablist">
@@ -160,48 +178,6 @@ function Tabs({ items, active, onChange, children }) {
         <button key={k} role="tab" aria-selected={active === k} className={active === k ? 'on' : ''} onClick={() => onChange(k)}>{l}</button>
       ))}
       {children}
-    </div>
-  )
-}
-
-/* ---------- colour palette switcher ---------- */
-function Picker() {
-  const [open, setOpen] = useState(false), [cur, setCur] = useState(0), [cu, setCu] = useState(['#14213D', '#C99A2E', '#FBF8F1'])
-  const box = useRef()
-  const save = (o) => { try { localStorage.setItem('mm-pal', JSON.stringify(o)) } catch { /* storage blocked */ } }
-  useEffect(() => {
-    try {
-      const s = JSON.parse(localStorage.getItem('mm-pal') || 'null')
-      if (s && s.c) { setCu(s.c); setCur(-1); applyPalette(customPalette(...s.c)) }
-      else if (s && PALETTES[s.i]) { setCur(s.i); applyPalette(PALETTES[s.i].s) }
-    } catch { /* ignore */ }
-    const off = (e) => { if (box.current && !box.current.contains(e.target)) setOpen(false) }
-    document.addEventListener('click', off)
-    return () => document.removeEventListener('click', off)
-  }, [])
-  const pick = (i) => { setCur(i); applyPalette(PALETTES[i].s); save({ i }) }
-  const custom = (j, v) => { const n = [...cu]; n[j] = v; setCu(n); setCur(-1); applyPalette(customPalette(...n)); save({ c: n }) }
-  return (
-    <div className="pal" ref={box}>
-      <button className="palbtn" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="dots"><i /><i /><i /></span>Colours
-      </button>
-      {open && (
-        <div className="palpanel">
-          <b>Choose a colour palette</b>
-          {PALETTES.map((p, i) => (
-            <button key={p.n} className={'pr' + (cur === i ? ' on' : '')} onClick={() => pick(i)}>
-              <span><b>{p.n}</b><small>{p.d}</small></span>
-              <span className="sw">{['main', 'navy2', 'gold', 'bg', 'soft'].map((k) => <i key={k} style={{ background: p.s[k] }} />)}</span>
-            </button>
-          ))}
-          <div className="cust"><span>Custom palette</span>
-            {['Primary', 'Accent', 'Background'].map((l, j) => (
-              <label key={l}>{l}<input type="color" value={cu[j]} onChange={(e) => custom(j, e.target.value)} /></label>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   )
 }
@@ -339,8 +315,12 @@ function Impact() {
         {tab === 't' && TESTI.map((t) => (
           <Tilt className="card quote" key={t.n}><p>{t.q}</p><b>{t.n}</b><small>{t.r}</small></Tilt>
         ))}
-        {tab === 'g' && <div className="gal">{IMG.gallery.map(([src, cap], i) => (
-          <button className="gi" key={cap} onClick={() => setLb(i)}><Pic src={src} alt={cap} /><span>{cap}</span></button>
+        {tab === 'g' && <div className="g3">{IMG.gallery.map(([src, cap], i) => (
+          <div className="g3-fl" key={cap} style={{ '--i': i }}>
+            <div className="g3-in" style={{ '--i': i }}>
+              <GCard src={src} cap={cap} onOpen={() => setLb(i)} />
+            </div>
+          </div>
         ))}</div>}
         {tab === 'l' && <div className="logos">{IMG.clients.map((src, i) => (
           <Tilt className="logo-t" key={src} max={12}><Pic src={src} alt={'Client ' + (i + 1)} fit="contain" label="Client logo" /></Tilt>
@@ -398,6 +378,11 @@ function Contact() {
 
 export default function App() {
   const [page, setPage] = useState('home'), [prog, setProg] = useState('lead'), [m, setM] = useState(false)
+  /* fixed colour theme: Electric Ocean */
+  useEffect(() => {
+    const eo = PALETTES.find((p) => p.n === 'Electric Ocean') || PALETTES[0]
+    applyPalette(eo.s)
+  }, [])
   const go = (k) => { setPage(k); setM(false); window.scrollTo({ top: 0 }) }
   const openProgram = (k) => { setProg(k); go('programs') }
   return (
@@ -420,7 +405,6 @@ export default function App() {
         <div><div className="logo"><i>M</i>Mind Makers</div><p>Shaping minds. Building leaders.</p></div>
         <div className="fl">{PAGES.map(([k, l]) => <button key={k} onClick={() => go(k)}>{l}</button>)}</div>
       </div></footer>
-      <Picker />
     </>
   )
 }

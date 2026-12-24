@@ -35,7 +35,10 @@ const IMG = {
     [workshop, 'Workshop'], [audience, 'Training session'], [seminar, 'Seminar'],
     [leadership, 'Leadership session'], [handshake, 'Partnership'],
   ],
-  clients: Array.from({ length: 8 }, (_, i) => `/images/client-${i + 1}.png`),
+ clients: Array.from(
+  { length: 8 },
+  (_, i) => `/images/client ${i + 1}.png`
+),
 }
 /* ---------- small building blocks ---------- */
 function Pic({ src, alt = '', className = '', fit = 'cover', label = 'Add image' }) {
@@ -227,30 +230,155 @@ function Programs({ active, setActive, go }) {
   )
 }
 
+
 function Impact() {
-  const [tab, setTab] = useState('t'), [lb, setLb] = useState(null)
+  const [tab, setTab] = useState('t')
+  const [lb, setLb] = useState(null)
+
   return (
-    <section><div className="w">
-      <div className="hd"><span className="k">Our Impact</span><h2>Don't take our word. <em>Take theirs.</em></h2><p>Real words, real sessions and the organisations we've trained.</p></div>
-      <Tabs items={[['t', 'Testimonials'], ['g', 'Gallery'], ['l', 'Clients'], ['c', 'Case studies']]} active={tab} onChange={setTab} />
-      <div className="pg" key={tab}>
-        {tab === 't' && TESTI.map((t) => (
-          <Tilt className="card quote" key={t.n}><p>{t.q}</p><b>{t.n}</b><small>{t.r}</small></Tilt>
-        ))}
-        {tab === 'g' && <div className="gal">{IMG.gallery.map(([src, cap], i) => (
-          <button className="gi" key={src} onClick={() => setLb(i)}><Pic src={src} alt={cap} /><span>{cap}</span></button>
-        ))}</div>}
-        {tab === 'l' && <div className="logos">{IMG.clients.map((src, i) => (
-          <Tilt className="logo-t" key={src} max={12}><Pic src={src} alt={'Client ' + (i + 1)} fit="contain" label="Client logo" /></Tilt>
-        ))}</div>}
-        {tab === 'c' && [1, 2, 3].map((n) => (
-          <Tilt className="card" key={n}><div className="ic">{n}</div><h3>Case study {n}</h3><p>Placeholder: add a verified outcome with the client's permission.</p></Tilt>
-        ))}
+    <section className="impact-section">
+      <div className="w">
+
+        <div className="hd">
+          <span className="k">Our Impact</span>
+          <h2>Don't take our word. <em>Take theirs.</em></h2>
+          <p>
+            Real words, real sessions and the organisations
+            we've trained.
+          </p>
+        </div>
+
+        <Tabs
+          items={[
+            ['t', 'Testimonials'],
+            ['g', 'Gallery'],
+            ['l', 'Clients'],
+            ['c', 'Case studies']
+          ]}
+          active={tab}
+          onChange={setTab}
+        />
+
+        {tab === 't' && (
+          <div className="pg">
+            {TESTI.map((t) => (
+              <Tilt className="card quote" key={t.n}>
+                <p>{t.q}</p>
+                <b>{t.n}</b>
+                <small>{t.r}</small>
+              </Tilt>
+            ))}
+          </div>
+        )}
+
+        {tab === 'g' && (
+          <div className="gal">
+            {IMG.gallery.map(([src, cap], i) => (
+              <button
+                className="gi"
+                key={src}
+                onClick={() => setLb(i)}
+              >
+                <Pic src={src} alt={cap} />
+                <span>{cap}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        
+{tab === 'l' && (
+  <div className="client-showcase">
+
+    {/* Heading */}
+    <div className="client-heading">
+      <span className="k">Our Clients</span>
+
+      <h2>
+        Trusted by <em>Industry Leaders.</em>
+      </h2>
+
+      <p>
+        Building stronger workplaces with organizations
+        that believe in people, performance and progress.
+      </p>
+    </div>
+
+    {/* Statistics */}
+    <div className="impact-stats">
+
+      <div className="stat-item">
+        <span>🏆</span>
+        <strong>20+</strong>
+        <small>Years of Experience</small>
       </div>
-      {lb !== null && <Lightbox i={lb} set={setLb} />}
-    </div></section>
+
+      <div className="stat-item">
+        <span>🤝</span>
+        <strong>400+</strong>
+        <small>Corporate Clients</small>
+      </div>
+
+      <div className="stat-item">
+        <span>📈</span>
+        <strong>100,000+</strong>
+        <small>Professionals Trained</small>
+      </div>
+
+    </div>
+
+    {/* Client Logos */}
+    <div className="clients-heading">
+      <h2>Organizations We've Worked With</h2>
+    </div>
+
+    <div className="impact-logos">
+      {IMG.clients.map((src, i) => (
+        <Tilt
+          className="impact-logo-card"
+          key={src}
+          max={3}
+        >
+          <Pic
+            src={src}
+            alt={'Client ' + (i + 1)}
+            fit="contain"
+            label="Add client logo"
+          />
+        </Tilt>
+      ))}
+    </div>
+
+  </div>
+)}
+
+
+    
+
+
+        {tab === 'c' && (
+          <div className="pg">
+            {[1, 2, 3].map((n) => (
+              <Tilt className="card" key={n}>
+                <div className="ic">{n}</div>
+                <h3>Case study {n}</h3>
+                <p>
+                  Add a verified client outcome with permission.
+                </p>
+              </Tilt>
+            ))}
+          </div>
+        )}
+
+        {lb !== null && (
+          <Lightbox i={lb} set={setLb} />
+        )}
+
+      </div>
+    </section>
   )
 }
+
 
 function Contact() {
   const [sent, setSent] = useState(false)
@@ -280,13 +408,25 @@ function Contact() {
 }
 
 export default function App() {
+  useEffect(() => {
+  applyPalette(PALETTES[7].s)
+}, [])
   const [page, setPage] = useState('home'), [prog, setProg] = useState('lead'), [m, setM] = useState(false)
   const go = (k) => { setPage(k); setM(false); window.scrollTo({ top: 0 }) }
   const openProgram = (k) => { setProg(k); go('programs') }
   return (
     <>
       <header className="top"><div className="w nav">
-        <button className="logo" onClick={() => go('home')}><i>M</i>Mind Makers</button>
+      <button
+  className="logo"
+  onClick={() => go('home')}
+  aria-label="Go to home"
+>
+  <img
+    src="/mind-makers-logo.png"
+    alt="Mind Makers"
+  />
+</button>
         <button className="burger" aria-label="Menu" onClick={() => setM(!m)}>☰</button>
         <nav className={m ? 'open' : ''}>
           {PAGES.map(([k, l]) => <button key={k} className={'nl' + (page === k ? ' on' : '')} onClick={() => go(k)}>{l}</button>)}
@@ -297,13 +437,18 @@ export default function App() {
         {page === 'home' && <Home go={go} openProgram={openProgram} />}
         {page === 'programs' && <Programs active={prog} setActive={setProg} go={go} />}
         {page === 'impact' && <Impact />}
-        {page === 'contact' && <Contact />}
+        {page === 'contact' && <Contact />}    
       </main>
       <footer><div className="w fg">
-        <div><div className="logo"><i>M</i>Mind Makers</div><p>Shaping minds. Building leaders.</p></div>
+        <div className="logo">
+  <img
+    src="/mind-makers-logo.png"
+    alt="Mind Makers"
+  />
+</div>
         <div className="fl">{PAGES.map(([k, l]) => <button key={k} onClick={() => go(k)}>{l}</button>)}</div>
       </div></footer>
-      <Picker />
+      
     </>
   )
 }

@@ -158,3 +158,509 @@ nav.open{display:flex}
 .plan,.pane{padding:30px}section{padding:36px 0}form{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* MIND MAKERS NEW LOGO */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo img {
+  width: 180px;
+  height: auto;
+  max-height: 65px;
+  object-fit: contain;
+  display: block;
+}
+
+button.logo {
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+footer .logo img {
+  width: 180px;
+  max-height: 60px;
+}
+
+
+/* ===== MIND MAKERS CLIENT SECTION ===== */
+
+.client-showcase {
+  width: 100%;
+  animation: vin .4s;
+}
+
+.client-heading {
+  max-width: 700px;
+  margin: 20px auto 28px;
+  text-align: center;
+}
+
+.client-heading h2 {
+  margin-bottom: 10px;
+}
+
+.client-heading p {
+  color: var(--mut);
+  font-size: 15px;
+}
+
+/* IMPACT STATISTICS */
+
+.impact-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--navy);
+  border-radius: 18px;
+  padding: 22px 12px;
+  margin: 25px 0 32px;
+  box-shadow: 0 12px 28px rgba(20,33,61,.13);
+}
+
+.impact-metrics > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  border-right: 1px solid rgba(255,255,255,.2);
+}
+
+.impact-metrics > div:last-child {
+  border: none;
+}
+
+.impact-metrics span {
+  font-size: 21px;
+}
+
+.impact-metrics strong {
+  font: 700 28px Fraunces, Georgia, serif;
+  color: #35D1D0;
+}
+
+.impact-metrics small {
+  color: #fff;
+  font-size: 12px;
+}
+
+/* CLIENT LOGOS */
+
+.client-grid-title {
+  text-align: center;
+  margin: 28px 0 18px;
+  font-size: 23px;
+}
+
+.impact-logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.impact-logo-card {
+  height: 100px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #dce8f1;
+  border-radius: 15px;
+  box-shadow: 0 5px 16px rgba(20,33,61,.05);
+  transition: .25s;
+}
+
+.impact-logo-card:hover {
+  border-color: #25BCC5;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(20,33,61,.10);
+}
+
+.impact-logo-card .pic {
+  width: 100%;
+  height: 100%;
+}
+
+.impact-logo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* INDUSTRIES */
+
+.industry-section {
+  margin-top: 38px;
+  text-align: center;
+}
+
+.industry-section h3 {
+  font-size: 25px;
+  margin: 10px 0 20px;
+}
+
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.industry-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 10px;
+  background: #fff;
+  border: 1px solid #dce8f1;
+  border-radius: 13px;
+  color: var(--main);
+  transition: .25s;
+}
+
+.industry-item:hover {
+  border-color: #25BCC5;
+  transform: translateY(-3px);
+}
+
+.industry-item span {
+  font-size: 21px;
+}
+
+.industry-item b {
+  font-size: 13px;
+}
+
+/* TESTIMONIAL BANNER */
+
+.testimonial-promo {
+  margin-top: 38px;
+  padding: 28px 30px;
+  border-radius: 20px;
+  background: #DFF2FC;
+  border: 1px solid #d0e8f6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.testimonial-promo h2 {
+  font-size: clamp(23px, 3vw, 32px);
+  margin-bottom: 8px;
+}
+
+.testimonial-promo h2 em {
+  color: #087F89;
+}
+
+.testimonial-promo p {
+  color: var(--mut);
+  max-width: 480px;
+  font-size: 14px;
+}
+
+.promo-quote {
+  font: 55px/1 Fraunces, Georgia, serif;
+  color: #17B9C3;
+}
+
+/* TABLET */
+
+@media(max-width: 900px) {
+  .impact-logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .industry-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+  .client-heading {
+    margin: 15px auto 22px;
+    text-align: center;
+  }
+
+  .client-heading h2 {
+    font-size: 28px;
+  }
+
+  .client-heading p {
+    font-size: 13px;
+  }
+
+  .impact-metrics {
+    padding: 18px 5px;
+    gap: 3px;
+    border-radius: 14px;
+  }
+
+  .impact-metrics strong {
+    font-size: 19px;
+  }
+
+  .impact-metrics small {
+    font-size: 10px;
+  }
+
+  .impact-metrics span {
+    font-size: 17px;
+  }
+
+  .impact-logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .impact-logo-card {
+    height: 85px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .client-grid-title {
+    font-size: 20px;
+    margin: 24px 0 15px;
+  }
+
+  .industry-section {
+    margin-top: 32px;
+  }
+
+  .industry-section h3 {
+    font-size: 23px;
+  }
+
+  .industry-item {
+    padding: 13px 6px;
+    gap: 5px;
+    flex-direction: row;
+  }
+
+  .industry-item span {
+    font-size: 18px;
+  }
+
+  .industry-item b {
+    font-size: 11px;
+  }
+
+  .testimonial-promo {
+    margin-top: 30px;
+    padding: 22px 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .testimonial-promo .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media(max-width: 360px) {
+  .impact-metrics strong {
+    font-size: 16px;
+  }
+
+  .impact-metrics small {
+    font-size: 9px;
+  }
+
+  .impact-logo-card {
+    height: 75px;
+  }
+}
+
+/* =================================
+   PROFESSIONAL CLIENT SHOWCASE
+================================= */
+
+.client-showcase {
+  width: 100%;
+  padding-bottom: 20px;
+}
+
+/* Heading */
+
+.client-heading {
+  max-width: 750px;
+  margin: 25px auto 30px;
+  text-align: center;
+}
+
+.client-heading h2 {
+  font-size: clamp(28px, 3.5vw, 40px);
+  margin-bottom: 12px;
+}
+
+.client-heading h2 em {
+  color: #087f8c;
+  background: none;
+}
+
+.client-heading p {
+  color: #69788b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Statistics */
+
+.impact-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  background: #102451;
+  border-radius: 20px;
+  padding: 25px 15px;
+  margin: 30px 0 40px;
+  box-shadow: 0 12px 28px rgba(16, 36, 81, .12);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-right: 1px solid rgba(255,255,255,.2);
+}
+
+.stat-item:last-child {
+  border-right: none;
+}
+
+.stat-item span {
+  font-size: 22px;
+}
+
+.stat-item strong {
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(23px, 3vw, 32px);
+  line-height: 1.2;
+  color: #48d5d5;
+}
+
+.stat-item small {
+  color: #e2eaf6;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Client heading */
+
+.clients-heading {
+  text-align: center;
+  margin: 35px 0 22px;
+}
+
+.clients-heading h2 {
+  font-size: 25px;
+  color: #102451;
+}
+
+/* Logo Grid */
+
+.impact-logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.impact-logo-card {
+  height: 105px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #dce7ef;
+  border-radius: 15px;
+  box-shadow: 0 5px 16px rgba(16,36,81,.05);
+  transition: .25s;
+}
+
+.impact-logo-card:hover {
+  border-color: #39c7cc;
+  box-shadow: 0 10px 22px rgba(16,36,81,.1);
+  transform: translateY(-3px);
+}
+
+.impact-logo-card .pic {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.impact-logo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .impact-logos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .client-heading {
+    margin: 20px auto;
+    text-align: center;
+  }
+
+  .impact-stats {
+    padding: 18px 5px;
+    margin: 22px 0 30px;
+  }
+
+  .stat-item {
+    padding: 5px;
+  }
+
+  .stat-item strong {
+    font-size: 19px;
+  }
+
+  .stat-item small {
+    font-size: 10px;
+  }
+
+  .stat-item span {
+    font-size: 18px;
+  }
+
+  .impact-logos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .impact-logo-card {
+    height: 90px;
+    padding: 12px;
+  }
+
+  .clients-heading h2 {
+    font-size: 21px;
+  }
+}
